@@ -44,22 +44,25 @@ namespace To_Do_List.Servisec
             return task;
         }
 
-        public async Task CompleteAsync(TaskItem task)
+        public async Task CompleteAsync(int id)
         {
+            var task = await _taskRepository.GetByIdAsync(id);
+
             if (task == null)
-            {
-                throw new InvalidOperationException("Task cannot be null.");
-            }
+                throw new Exception("Задача не найдена.");
+
             task.IsCompleted = true;
+
             await _taskRepository.UpdateAsync(task);
         }
 
-        public async Task DeleteAsync(TaskItem task)
+        public async Task DeleteAsync(int id)
         {
+            var task = await _taskRepository.GetByIdAsync(id);
+
             if (task == null)
-            {
-                throw new InvalidOperationException("Task cannot be null.");
-            }
+                throw new Exception("Задача не найдена.");
+
             await _taskRepository.DeleteAsync(task);
         }
     }
